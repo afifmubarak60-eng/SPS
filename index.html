@@ -888,9 +888,9 @@ const unik = (rows, f) => [...new Set(rows.map(f))].filter(Boolean).sort();
 const bersih = (v) => String(v ?? '').trim().replace(/ +/g, ' ');
 daftar('line', 'All lines', (r) => unik(r, (x) => bersih(x.Matrix)).map((v) => [v, v]));
 daftar('style', 'All styles', (r) => unik(r, (x) => bersih(x.Style)).map((v) => [v, v]));
-daftar('minggu', 'Use dates', () => [...new Set(SPS_TGL().map(swSenin))].sort().map((v) => [v, `${tgl(v, {day: 'numeric', month: 'short', timeZone: 'UTC'})} – ${tgl(swPlus(v, 6))}`]));
-daftar('dari', 'Start of data', () => SPS_TGL().sort().map((v) => [v, tgl(v)]));
-daftar('sampai', 'End of data', () => SPS_TGL().sort().map((v) => [v, tgl(v)]));
+daftar('minggu', 'Use dates', () => [...new Set((window.SPS_TGL?.() ?? []).map(swSenin))].sort().map((v) => [v, `${tgl(v, {day: 'numeric', month: 'short', timeZone: 'UTC'})} – ${tgl(swPlus(v, 6))}`]));
+daftar('dari', 'Start of data', () => (window.SPS_TGL?.() ?? []).sort().map((v) => [v, tgl(v)]));
+daftar('sampai', 'End of data', () => (window.SPS_TGL?.() ?? []).sort().map((v) => [v, tgl(v)]));
 const ISIAN = [['#in-menit', 'menit'], ['#in-faktor', 'faktor'], ['#in-min', 'min'], ['#in-batas', 'batas']];
 for (const [id, name] of ISIAN) document.querySelectorAll(id).forEach((el) => {
   el.addEventListener('change', () => { if (el.value && el.validity.valid) dash.setParams({[name]: Number(el.value)}); });
